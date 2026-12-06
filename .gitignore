@@ -1,0 +1,19 @@
+# Claude Code (pessoal / cache)
+.claude/settings.local.json
+.claude/.last-verified
+CLAUDE.local.md
+
+# Segredos
+.env
+.env.local
+.env.*.local
+.env.production
+
+# IDE / SO
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Stack: acrescente aqui as pastas de build, dependências e relatórios da sua stack (Etapa 0)
