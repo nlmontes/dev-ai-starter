@@ -20,6 +20,19 @@ Um repositório novo com o starter genérico chega à primeira feature negocial 
 - Na sintaxe dos comandos, `<algo>` é obrigatório e `[algo]` é opcional.
 - O starter tem dois guias de apoio: `COMO-USAR.md` (cola) e `docs/PASSO-A-PASSO.md` (explicação completa).
 
+**Tipos de instrução**
+
+Cada passo do guia começa com uma etiqueta que diz o que fazer com o bloco que vem a seguir:
+
+| Etiqueta | O que é | Onde usar | Como reconhecer |
+| --- | --- | --- | --- |
+| **[Prompt]** | texto em linguagem natural para a IA | cole na conversa do Claude Code, depois de trocar os placeholders | frases e pedidos, como "Leia… Me entreviste…" |
+| **[Comando do Claude Code]** | atalho que carrega uma skill do starter | digite na conversa do Claude Code | começa com `/` (`/domain`, `/spec`, `/plan`, `/implement`) |
+| **[Comando de terminal]** | comando do sistema operacional | rode no terminal (Git Bash, WSL ou o do editor), na raiz do repositório | começa com um programa (`git`, `grep`, `chmod`, `claude`) |
+| **[Ação sua]** | algo que só você faz | no editor, no navegador ou na sua cabeça | revisar, aprovar, editar um arquivo, conferir uma lista |
+
+No Claude Code, um comando de terminal também pode ser rodado direto da conversa com `!` na frente (ex.: `! git status`).
+
 **Pré-requisitos**
 
 - Git e Claude Code.
@@ -50,6 +63,10 @@ Na Etapa 0 você escolhe a stack e a IA adapta o starter a ela: preenche os marc
 
 **0.1 Copie o starter para a raiz do repositório e faça o primeiro commit**
 
+**[Ação sua]** Copie os arquivos do starter para a raiz do repositório. Depois:
+
+**[Comando de terminal]** Rode na raiz do repositório (o último comando abre o Claude Code):
+
 ```bash
 chmod +x .claude/hooks/*.sh
 git add -A
@@ -58,6 +75,8 @@ claude
 ```
 
 **0.2 Defina a stack (prompt)**
+
+**[Prompt]** Cole na conversa do Claude Code, trocando os quatro placeholders do início:
 
 ```text
 Vamos definir a stack deste projeto.
@@ -92,6 +111,8 @@ Mostre o diff antes de aplicar.
 
 **0.3 Confira se sobrou algum marcador ou comando vazio**
 
+**[Comando de terminal]** Rode na raiz do repositório:
+
 ```bash
 grep -rnE "\[(STACK|BANCO|FERRAMENTA|FORMATO|GERADOR|COMO SUBIR|comando|URL local)" --include=*.md --exclude=COMO-USAR.md --exclude=PASSO-A-PASSO.md .
 grep -nE '^[A-Z_]+=""' .claude/harness.env
@@ -100,6 +121,10 @@ grep -nE '^[A-Z_]+=""' .claude/harness.env
 O segundo comando lista as variáveis ainda vazias do `harness.env`. Deixe vazias só as que não se aplicam à sua stack.
 
 **0.4 Troque o topo do `CLAUDE.md`** (`[Nome do Projeto]` e `[Uma frase...]`) e faça o commit:
+
+**[Ação sua]** Edite o topo do `CLAUDE.md` no editor. Depois:
+
+**[Comando de terminal]**
 
 ```bash
 git add -A
@@ -116,6 +141,8 @@ O Bloco B transforma a ideia em documentos que a IA vai ler em todas as etapas s
 
 ### Etapa 1: produto (`vision.md` e `prd.md`)
 
+**[Prompt]** Cole na conversa do Claude Code, trocando `[DESCRIÇÃO DO PRODUTO]`:
+
 ```text
 Quero construir: [DESCRIÇÃO DO PRODUTO].
 
@@ -130,6 +157,8 @@ como questão em aberto.
 
 ### Etapa 2: arquitetura (`overview.md`) e ADRs de forma
 
+**[Prompt]** Cole na conversa do Claude Code:
+
 ```text
 Leia vision.md, prd.md e os ADRs 0001 e 0002. Preencha docs/architecture/overview.md,
 incluindo a tabela de serviços (nome, sistema, responsabilidade, agregados, porta,
@@ -139,11 +168,13 @@ faltam (autenticação e origem do tenant, estilo de UI, gateway e implantação
 opções e prós/contras cada. Eu escolho e você escreve os ADRs como Proposta.
 ```
 
-Revise e mude para **Aceita** o ADR-0001 (stack) e o ADR-0002 (onion e serviços).
+**[Ação sua]** Revise os ADRs e mude o status para **Aceita** no ADR-0001 (stack) e no ADR-0002 (onion e serviços).
 
 **Pronto quando:** o overview descreve os serviços sem dependência circular entre eles, e os ADRs 0001 e 0002 estão aceitos.
 
 ### Etapa 3: domínio em esboço
+
+**[Comando do Claude Code]** Digite na conversa, sem argumentos:
 
 ```text
 /domain
@@ -154,6 +185,8 @@ Sem argumentos, a skill esboça **todos** os serviços do overview: cria o `glos
 **Pronto quando:** todo serviço tem responsabilidade, agregados e fronteiras, e o glossário tem uma definição por termo.
 
 ### Etapa 4: modelo de dados (`data-model.md`)
+
+**[Prompt]** Cole na conversa do Claude Code, trocando `[BANCO DE DADOS]`:
 
 ```text
 Leia overview.md, docs/domain/ e as regras da skill db-migration. Escreva a primeira
@@ -166,6 +199,8 @@ modelo ainda não foi executado.
 **Pronto quando:** cada serviço tem seu esquema descrito e, se multi-tenant, toda tabela de negócio tem a coluna do tenant (ou uma exceção justificada).
 
 ### Etapa 5: ADRs que as fundações exigem
+
+**[Prompt]** Cole na conversa do Claude Code, trocando os placeholders de stack:
 
 ```text
 Liste os ADRs citados como "a criar" nas specs de docs/specs/foundations/. Para cada um,
@@ -193,6 +228,8 @@ O starter traz cinco fundações rascunhadas, com corpo neutro. Revise uma por s
 | FND-004 | shell do frontend e contrato de API por serviço | FND-003 |
 | FND-005 | ambiente local reproduzível e integração contínua | FND-001, FND-002 |
 
+**[Prompt]** Cole na conversa do Claude Code, uma sessão por fundação, trocando `<id>` e os placeholders de stack:
+
 ```text
 Leia docs/specs/README.md e a spec <id>. Ajuste-a aos ADRs aceitos e ao overview,
 usando [STACK FRONTEND], [STACK BACKEND] e [BANCO DE DADOS] só na seção
@@ -200,13 +237,17 @@ usando [STACK FRONTEND], [STACK BACKEND] e [BANCO DE DADOS] só na seção
 Me pergunte o que faltar para resolver as "Questões em aberto". Não implemente nada.
 ```
 
-Troque `<id>` por `FND-001`, depois `FND-002` e assim por diante. Ao final de cada uma, aprove: o status vira `Aprovada` na spec e no índice. Se o projeto **não** for multi-tenant, siga o aviso no topo da FND-001 e remova as partes de tenant.
+Troque `<id>` por `FND-001`, depois `FND-002` e assim por diante.
+
+**[Ação sua]** Ao final de cada fundação, revise e aprove: o status vira `Aprovada` na spec e no índice. Se o projeto **não** for multi-tenant, siga o aviso no topo da FND-001 e remova as partes de tenant.
 
 Para criar uma fundação nova: `/spec --foundation <nome-da-fundacao> <descrição>`.
 
 **Pronto quando:** as cinco fundações (ou as que você manteve) estão `Aprovada` e sem questões em aberto.
 
 ### Etapa 7: detalhar o domínio que a primeira feature usa
+
+**[Comando do Claude Code]** Digite na conversa, trocando `<servico>`:
 
 ```text
 /domain <servico> detalhar
@@ -217,6 +258,8 @@ Rode uma vez para **cada serviço** cujas regras a primeira feature usa. A skill
 **Pronto quando:** cada domínio usado pela primeira feature está `Aprovado`.
 
 ### Etapa 8: escrever a primeira feature (`NEG-001`)
+
+**[Comando do Claude Code]** Digite na conversa, trocando `<nome-da-feature>` e `<descrição>`:
 
 ```text
 /spec <nome-da-feature> <descrição>
@@ -229,6 +272,8 @@ A spec negocial **não fala de arquitetura**: ela referencia as regras do domín
 **Pronto quando:** a `NEG-001` está `Aprovada` e lista em "Depende de" as fundações de que precisa.
 
 ### Etapa 9: portão "pronto para planejar"
+
+**[Ação sua]** Confira cada item antes de seguir para o Bloco D:
 
 - [ ] Todas as specs da Fase 1 (fundações e `NEG-001`) estão `Aprovada` e sem questões em aberto.
 - [ ] Todo ADR citado por alguma fundação está `Aceita`.
@@ -246,14 +291,18 @@ O Bloco D implementa uma spec de cada vez, na ordem de dependência: primeiro as
 
 Para cada fundação, nesta ordem: **FND-001 → FND-002 → FND-003 → FND-004 → FND-005**. Use uma sessão para o plan e outra para a implementação.
 
-1. Entre no *plan mode* (Shift+Tab) e digite:
+1. Entre no *plan mode* (Shift+Tab) e digite.
+
+    **[Comando do Claude Code]** Trocando `<id>` pela fundação da vez:
 
     ```text
     /plan <id>
     ```
 
 2. Revise a abordagem, os riscos, a tabela critério → teste e a lista de dependências novas. Aprove o plan e as dependências de uma vez.
-3. Implemente:
+3. Implemente.
+
+    **[Comando do Claude Code]** Numa sessão nova (`/clear`), com o mesmo `<id>`:
 
     ```text
     /implement <id>
@@ -271,6 +320,8 @@ Onde prestar mais atenção:
 
 Neste starter, esta etapa é **obrigatória**: os comandos do `CLAUDE.md` e do `harness.env` foram escritos na Etapa 0 como "a confirmar". Agora que o código existe, eles viram os comandos reais, e os hooks passam a funcionar de verdade.
 
+**[Prompt]** Cole na conversa do Claude Code, trocando os placeholders de stack:
+
 ```text
 Agora que o código existe em [STACK FRONTEND] e [STACK BACKEND], revise CLAUDE.md,
 backend/CLAUDE.md, frontend/CLAUDE.md, .claude/harness.env, .claude/settings.json e
@@ -284,7 +335,7 @@ docs/conventions/ para refletir exatamente os comandos, pastas e padrões criado
 Mostre o diff antes de aplicar.
 ```
 
-Depois rode:
+**[Comando do Claude Code]** Depois, digite na conversa:
 
 ```text
 /update-harness
@@ -294,11 +345,15 @@ Depois rode:
 
 ### Etapa 12: implementar a primeira feature negocial
 
+**[Comando do Claude Code]** Em *plan mode* (Shift+Tab):
+
 ```text
 /plan NEG-001
 ```
 
 No plan da feature, a IA decide os **serviços envolvidos** (derivados das regras que a spec referencia), **quem coordena** os passos quando há mais de um serviço e as **integrações**. Se precisar de um serviço que ainda não existe, ela pede para rodar `/new-service <servico> [porta]`. Revise e aprove.
+
+**[Comando do Claude Code]** Numa sessão nova, depois de aprovar o plan:
 
 ```text
 /implement NEG-001
@@ -335,6 +390,8 @@ Com a `NEG-001` implementada, o projeto sai da Fase 1 e entra no ciclo de featur
 | A IA repete o mesmo erro | Registre em "Aprendizados" no `CLAUDE.md` ou, melhor, transforme em hook ou teste |
 
 **O ciclo das próximas features**
+
+**[Comandos do Claude Code]** Um por sessão, nesta ordem (o texto depois de `#` é só explicação, não digite):
 
 ```text
 /domain <servico> detalhar           # para cada domínio que a feature usa e ainda não está Aprovado
